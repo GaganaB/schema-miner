@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>LLMs4SchemaDiscovery</title>
+    <meta
+      name="description"
+      content="LLMs4SchemaDiscovery: a human-in-the-loop workflow for scientific schema mining with large language models and AI agents."
+    >
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=20260812-atom-schema">
+    <link rel="stylesheet" href="css/styles.css?v=20260812-centered-workflow">
+    <script src="js/main.js?v=20260806-copy-citation" defer></script>
+  </head>
+  <body>
+    <main>
+      <header class="hero">
+        <p class="venue">Extended Semantic Web Conference (ESWC 2025) &amp; Semantic Web 2026</p>
+        <h1>LLMs4SchemaDiscovery: A Human-in-the-Loop Workflow for Scientific Schema Mining with Large Language Models and AI Agents</h1>
+        <p class="authors">
+          Sameer Sadruddin<sup>1,*</sup>,
+          Eleni Poupaki<sup>2</sup>,
+          Alex Watkins<sup>3</sup>,
+          Bora Karasulu<sup>3</sup>,
+          Adriaan J. M. Mackus<sup>2</sup>,
+          Erwin Kessels<sup>2</sup>,
+          S&ouml;ren Auer<sup>1,4</sup>, and
+          Jennifer D&rsquo;Souza<sup>1,*</sup>
+        </p>
+        <p class="affiliations">
+          <sup>1</sup>TIB Leibniz Information Centre for Science and Technology &nbsp;
+          <sup>2</sup>Eindhoven University of Technology &nbsp;
+          <sup>3</sup>University of Warwick &nbsp;
+          <sup>4</sup>L3S Research Center, Leibniz University of Hannover
+        </p>
+        <p class="note">* Equal contribution</p>
+
+        <nav class="resource-row top-resource-row" aria-label="Project resources">
+          <a class="pill publication springer" href="https://doi.org/10.1007/978-3-031-94578-6_14" rel="noopener"><span class="brand-icon text-icon" aria-hidden="true">SN</span><span class="button-copy"><span class="button-title">ESWC 2025 Paper</span><span class="button-source">SpringerLink</span></span></a>
+          <a class="pill publication sage" href="https://doi.org/10.1177/22104968261431521" rel="noopener"><span class="brand-icon text-icon" aria-hidden="true">S</span><span class="button-copy"><span class="button-title">Semantic Web 2026</span><span class="button-source">SAGE Journals</span></span></a>
+          <a class="pill code" href="https://github.com/sciknoworg/schema-miner" rel="noopener"><svg class="brand-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 .2a8 8 0 0 0-2.5 15.6c.4.1.5-.2.5-.4v-1.4c-2.2.5-2.7-.9-2.7-.9-.4-.9-.9-1.2-.9-1.2-.7-.5.1-.5.1-.5.8.1 1.2.8 1.2.8.7 1.2 1.9.9 2.3.7.1-.5.3-.9.5-1.1-1.8-.2-3.6-.9-3.6-3.9 0-.9.3-1.6.8-2.1-.1-.2-.4-1 .1-2.1 0 0 .7-.2 2.2.8A7.4 7.4 0 0 1 8 3.7c.7 0 1.4.1 2 .3 1.5-1 2.2-.8 2.2-.8.5 1.1.2 1.9.1 2.1.5.6.8 1.3.8 2.1 0 3-1.8 3.7-3.6 3.9.3.3.6.8.6 1.6v2.4c0 .2.1.5.6.4A8 8 0 0 0 8 .2Z"/></svg><span>Code</span></a>
+          <a class="pill docs" href="https://schema-miner.readthedocs.io/en/latest/" rel="noopener"><svg class="brand-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.5h5.3L13 5.2v9.3H4a1 1 0 0 1-1-1v-11a1 1 0 0 1 1-1Zm4.8 1.2V6h3.3L8.8 2.7ZM5 8h6v1.1H5V8Zm0 2.2h6v1.1H5v-1.1Z"/></svg><span>Docs</span></a>
+          <a class="pill scischema" href="https://scischema.org/" rel="noopener"><img class="brand-icon logo-icon" src="assets/scischema-logo.png?v=20260810-scischema-logo" alt="" aria-hidden="true"><span>SciSchema.org</span></a>
+        </nav>
+
+        <figure class="main-figure">
+          <img src="assets/schema-miner-workflow-enhanced-figure.png?v=20260810-enhanced-workflow" alt="Four-stage LLMs4SchemaDiscovery workflow covering initial schema mining, preliminary refinement, final refinement, and ontology grounding.">
+          <figcaption>
+            Overview of the <code>schema-miner</code> workflow: <span class="caption-stage">Stage 1</span> initial schema mining, <span class="caption-stage">Stage 2</span> preliminary refinement with curated literature and expert feedback, <span class="caption-stage">Stage 3</span> final refinement with a broader corpus, and <span class="caption-stage">Stage 4</span> ontology grounding.
+          </figcaption>
+        </figure>
+      </header>
+
+      <section class="section wide" id="workflow">
+        <div class="section-copy">
+          <h2>Workflow Description</h2>
+          <p>
+            <code>schema-miner</code><sup>pro</sup> is a human-in-the-loop workflow for turning scientific process descriptions and literature into ontology-grounded schemas. This page summarizes the research workflow; for installation, configuration, and command-line usage, see the <a href="https://github.com/sciknoworg/schema-miner#readme" rel="noopener">software README</a>.
+          </p>
+        </div>
+
+        <div class="workflow-steps workflow-steps-text">
+          <article class="workflow-step">
+            <div class="workflow-step-heading">
+              <p class="stage-label">Stage 1</p>
+              <h3>Initial Schema Mining</h3>
+            </div>
+            <div class="workflow-summary">
+              <p>
+                The workflow begins with a compact process specification written by a domain expert. An LLM uses this specification to draft an initial JSON schema that captures core entities and properties, such as materials, parameters, measurements, and process outputs.
+              </p>
+            </div>
+          </article>
+
+          <article class="workflow-step">
+            <div class="workflow-step-heading">
+              <p class="stage-label">Stage 2</p>
+              <h3>Preliminary Refinement</h3>
+            </div>
+            <div class="workflow-summary">
+              <p>
+                The draft schema is refined with a small, high-quality corpus of domain-relevant scientific papers. Domain experts review the intermediate schema and provide feedback, helping the model add missing properties, clarify descriptions, merge duplicates, and align terminology with the literature.
+              </p>
+            </div>
+          </article>
+
+          <article class="workflow-step">
+            <div class="workflow-step-heading">
+              <p class="stage-label">Stage 3</p>
+              <h3>Final Refinement</h3>
+            </div>
+            <div class="workflow-summary">
+              <p>
+                A broader and more heterogeneous corpus is then used to test whether the schema remains stable across different reporting styles, process variants, and edge cases. This stage improves generalizability while preserving the domain structure established in the earlier stages.
+              </p>
+            </div>
+          </article>
+
+          <article class="workflow-step workflow-step-grounding">
+            <div class="workflow-step-heading">
+              <p class="stage-label">Stage 4</p>
+              <h3>Ontology Grounding</h3>
+            </div>
+            <div class="workflow-summary">
+              <p>
+                The final schema is aligned with formal ontology concepts so that extracted properties become machine-actionable. The grounding agent first checks for direct lexical matches, then uses FAISS-based semantic search and LLM reasoning for ambiguous properties. Domain experts validate the resulting quantity kinds, units, URIs, and grounding decisions.
+              </p>
+            </div>
+
+            <div class="grounding-figures">
+              <figure>
+                <img src="assets/agent-grounding.png?v=20260806-agent" alt="Agentic ontology grounding workflow using lexical search, FAISS semantic search, LLM calls, and expert validation.">
+                <figcaption>
+                  The grounding agent checks schema properties against ontology terms, uses FAISS-backed semantic search for ambiguous cases, and returns ontology-aligned metadata for expert validation.
+                </figcaption>
+              </figure>
+              <figure>
+                <img src="assets/quantity-schema.png?v=20260806-quantity" alt="QUDT quantity schema connecting quantity value, quantity kind, and unit.">
+                <figcaption>
+                  Quantity schema used to connect extracted physical properties to QUDT quantity kinds, numerical values, and units.
+                </figcaption>
+              </figure>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section wide" id="example-output">
+        <div class="section-copy">
+          <h2>Example Output from <code>schema-miner</code></h2>
+          <h3>atomic layer deposition (ALD) experimental schema</h3>
+        </div>
+
+        <div class="example-output-figures">
+          <figure class="example-output-figure">
+            <img src="assets/ald-experimental-schema-full.png?v=20260810-example-output" alt="Complete ALD experimental schema generated by schema-miner, showing linked schema classes and quantity normalization terms.">
+            <figcaption>
+              Complete ALD experimental schema output with process, material, quantity, and unit relationships.
+            </figcaption>
+          </figure>
+          <figure class="example-output-figure">
+            <img src="assets/ald-experimental-schema-detail.png?v=20260810-example-output" alt="Annotated ALD schema view showing core schema properties, process-specific properties, and QUDT-based quantity normalization.">
+            <figcaption>
+              Focused schema view connecting core process properties to QUDT-based quantity normalization.
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="section wide" id="results">
+        <div class="section-copy">
+          <h2>Results Snapshot</h2>
+          <p>
+            The evaluation compares schemas generated by GPT-4o, GPT-4-turbo, and LLaMA 3.1 (8B) across refinement stages. Quantitative metrics capture schema variance, while qualitative review identifies model stability and grounding quality.
+          </p>
+        </div>
+
+        <div class="results-layout">
+          <div class="table-card">
+            <table>
+              <caption>Representative Stage 3 Experimental Schema Similarity</caption>
+              <thead>
+                <tr>
+                  <th>Use case</th>
+                  <th>Model pair</th>
+                  <th>ROUGE-L</th>
+                  <th>BERT-F1</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>ALD</td>
+                  <td>GPT-4o vs GPT-4-turbo</td>
+                  <td>0.3690</td>
+                  <td>0.8046</td>
+                </tr>
+                <tr>
+                  <td>ALE</td>
+                  <td>GPT-4o vs GPT-4-turbo</td>
+                  <td>0.3552</td>
+                  <td>0.7631</td>
+                </tr>
+              </tbody>
+            </table>
+            <p class="metric-note">Primary quantitative metrics: ROUGE-L, BLEU, and BERTScore. See the paper for the complete cross-stage matrices.</p>
+          </div>
+
+          <div class="finding-card">
+            <h3>Qualitative Findings</h3>
+            <p>
+              For ALD, GPT-4o and LLaMA 3.1 (8B) maintained the most coherent schema structures across refinement stages. For ALE, GPT-4o and GPT-4-turbo were the most reliable at capturing the process structure. The hybrid grounding strategy reduced unnecessary LLM calls by using direct ontology lookups before semantic search.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section wide" id="tutorials">
+        <div class="section-copy">
+          <h2>Tutorial Notebooks</h2>
+          <p>
+            Use the provider-specific notebooks for guided, end-to-end runs of the <code>schema-miner</code><sup>pro</sup> workflow.
+          </p>
+        </div>
+        <div class="workflow-tutorials" aria-label="Workflow tutorial notebooks">
+          <article class="tutorial-card tutorial-card-hf">
+            <p class="tutorial-provider">Hugging Face GPU</p>
+            <h3>Local model notebook</h3>
+            <p>Run the three-stage workflow with a local Hugging Face model on a CUDA-enabled GPU.</p>
+            <p class="tutorial-meta">Example model: mistralai/Ministral-3-3B-Instruct-2512</p>
+            <a href="https://github.com/sciknoworg/schema-miner/blob/main/tutorials/notebooks/schema_miner_huggingface_gpu_tutorial.ipynb" rel="noopener">Open notebook</a>
+          </article>
+          <article class="tutorial-card tutorial-card-saia">
+            <p class="tutorial-provider">KISSKI SAIA</p>
+            <h3>Academic Cloud API notebook</h3>
+            <p>Run the workflow through the SAIA OpenAI-compatible endpoint without a local GPU.</p>
+            <p class="tutorial-meta">Endpoint: chat-ai.academiccloud.de/v1</p>
+            <a href="https://github.com/sciknoworg/schema-miner/blob/main/tutorials/notebooks/schema_miner_saia_tutorial.ipynb" rel="noopener">Open notebook</a>
+          </article>
+          <article class="tutorial-card tutorial-card-openrouter">
+            <p class="tutorial-provider">OpenRouter</p>
+            <h3>Remote API notebook</h3>
+            <p>Run the same staged workflow with OpenRouter through <code>schema-miner</code>'s SAIA-compatible backend.</p>
+            <p class="tutorial-meta">Endpoint: openrouter.ai/api/v1</p>
+            <a href="https://github.com/sciknoworg/schema-miner/blob/main/tutorials/notebooks/schema_miner_openrouter_tutorial.ipynb" rel="noopener">Open notebook</a>
+          </article>
+        </div>
+
+        <p class="workflow-data-note">
+          <strong>File naming:</strong> tutorial outputs use a model-specific <code>&lt;model&gt;</code> stem such as <code>mistralai-Ministral-3-8B-Instruct-2512</code>, <code>qwen3-30b-a3b-instruct-2507</code>, or <code>qwen3-235b-a22b</code>. Stage 2 and Stage 3 detect available <code>batchN/</code> folders and write matching <code>schema-batchN/</code>, <code>feedback-batchN/</code>, and log files.
+        </p>
+      </section>
+
+      <section class="section narrow" id="citation">
+        <div class="citation-heading">
+          <h2>Citation</h2>
+        </div>
+        <div class="citation-entry">
+          <div class="citation-heading">
+            <h3>ESWC 2025</h3>
+            <button class="copy-button" type="button" data-copy-target="bibtex-eswc">Copy BibTeX</button>
+          </div>
+          <pre><code id="bibtex-eswc">@InProceedings{10.1007/978-3-031-94578-6_14,
+  author    = {Sadruddin, Sameer and D'Souza, Jennifer and Poupaki, Eleni and Watkins, Alex and Babaei Giglou, Hamed and Rula, Anisa and Karasulu, Bora and Auer, S{\"o}ren and Mackus, Adrie and Kessels, Erwin},
+  editor    = {Curry, Edward and Acosta, Maribel and Poveda-Villal{\'o}n, Maria and van Erp, Marieke and Ojo, Adegboyega and Hose, Katja and Shimizu, Cogan and Lisena, Pasquale},
+  title     = {LLMs4SchemaDiscovery: A Human-in-the-Loop Workflow for Scientific Schema Mining with Large Language Models},
+  booktitle = {The Semantic Web},
+  year      = {2025},
+  publisher = {Springer Nature Switzerland},
+  address   = {Cham},
+  pages     = {244--261},
+  isbn      = {978-3-031-94578-6}
+}</code></pre>
+        </div>
+        <div class="citation-entry">
+          <div class="citation-heading">
+            <h3>Semantic Web 2026</h3>
+            <button class="copy-button" type="button" data-copy-target="bibtex-semantic-web">Copy BibTeX</button>
+          </div>
+          <pre><code id="bibtex-semantic-web">@article{sadruddin2026schema,
+  title = {SCHEMA-MINERpro: Agentic AI for Ontology Grounding Over LLM-Discovered Scientific Schemas in a Human-in-the-Loop Workflow},
+  author = {Sadruddin, Sameer and Poupaki, Eleni and Watkins, Alex and Karasulu, Bora and Mackus, Adriaan J. M. and Kessels, Erwin and Auer, S{\"o}ren and D'Souza, Jennifer},
+  journal = {Semantic Web},
+  volume = {17},
+  number = {3},
+  pages = {22104968261431521},
+  year = {2026},
+  doi = {10.1177/22104968261431521}
+}</code></pre>
+        </div>
+        <p class="citation-links">
+          ESWC 2025 paper DOI:
+          <a href="https://doi.org/10.1007/978-3-031-94578-6_14" rel="noopener">10.1007/978-3-031-94578-6_14</a>.
+          Semantic Web 2026 paper DOI:
+          <a href="https://doi.org/10.1177/22104968261431521" rel="noopener">10.1177/22104968261431521</a>.
+        </p>
+      </section>
+    </main>
+
+    <footer>
+      <p>
+        Website source/design inspired by the Nerfies project page template:
+        <a href="https://github.com/nerfies/nerfies.github.io" rel="noopener">https://github.com/nerfies/nerfies.github.io</a>
+      </p>
+      <p><code>schema-miner</code><sup>pro</sup> is released under the MIT License.</p>
+    </footer>
+  </body>
+</html>
